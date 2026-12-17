@@ -1,6 +1,12 @@
 {% extends "basedadmin.html.twig" %}
 
 {% block body %}
+                    
+    <p class="text-end">
+        <a href="{{ path('admin.voyage.ajout') }}" class="btn btn-primary">
+            Ajouter une nouvelle visite
+        </a>
+    </p>           
     <table class="table table-striped">
         <thead>
             <tr>
@@ -40,4 +46,5 @@
             {% endfor %}
         </tbody>
     </table>
+            
 {% endblock %}
