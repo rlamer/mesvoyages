@@ -87,4 +87,10 @@ class VisiteRepository extends ServiceEntityRepository
         }
     }
     
+    public function add(Visite $visite): void
+    {
+       $this->getEntityManager()->persist($visite);
+       $this->getEntityManager()->flush();
+    }
+    
 }
