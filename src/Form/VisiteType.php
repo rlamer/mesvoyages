@@ -2,15 +2,16 @@
 
 namespace App\Form;
 
+use App\Entity\Environnement;
 use App\Entity\Visite;
+use DateTime;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use DateTime;
-use Symfony\Bridge\Doctrine\Form\Type\EntityType;
-use App\Entity\Environnement;
 
 class VisiteType extends AbstractType
 {
@@ -20,9 +21,10 @@ class VisiteType extends AbstractType
             ->add('ville')
             ->add('pays')
             ->add('datecreation', DateType::class, [
-            'widget' => 'single_text',
-            'format' => 'dd/MM/yyyy',
-            'html5' => false,
+                'widget' => 'single_text',
+                'data' => isset($options['data']) &&
+                    $options['data']->getDateCreation() != null ? $options['data']->getDateCreation() : new DateTime('now'),
+                'label' => 'date'
             ])
             ->add('note')
             ->add('avis')
@@ -37,6 +39,10 @@ class VisiteType extends AbstractType
                 'choice_label' => 'nom',
                 'multiple' => true,
                 'required' => false
+            ])
+            ->add('imageFile', FileType::class, [
+                'required' => false,
+                'label' => 'sélection image'
             ])
             ->add('submit', SubmitType::class, [
                 'label' => 'Enregistrer'
