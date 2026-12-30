@@ -28,6 +28,7 @@ class Visite
     private ?string $pays = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[Assert\LessThanEqual("now")]
     private ?\DateTimeInterface $datecreation = null;
 
     #[ORM\Column(nullable: true)]
